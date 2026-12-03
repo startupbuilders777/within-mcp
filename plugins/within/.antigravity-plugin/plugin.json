@@ -1,0 +1,35 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "within",
+  "displayName": "Within Luxury Fashion",
+  "description": "Shop designer fashion in stock at independent boutiques: sizes, prices, the cost delivered with duty and tax, and boutiques in more than 140 cities.",
+  "version": "0.3.3",
+  "logo": "assets/logo.png",
+  "suggestedPrompts": [
+    "Find Canada Goose parkas on sale in a medium",
+    "Where can I buy Chrome Hearts in Toronto?",
+    "What would these Jordan 4s cost delivered to London?"
+  ],
+  "skills": "skills",
+  "author": {
+    "name": "within",
+    "email": "hello@shopwithin.co",
+    "url": "https://shopwithin.co"
+  },
+  "homepage": "https://shopwithin.co/agents",
+  "repository": "https://github.com/startupbuilders777/within-mcp",
+  "license": "MIT",
+  "keywords": [
+    "shopping",
+    "boutiques",
+    "luxury",
+    "fashion",
+    "designer",
+    "sneakers",
+    "vintage",
+    "visual search",
+    "size conversion",
+    "import duty",
+    "trending"
+  ]
+}
