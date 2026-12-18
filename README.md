@@ -1,5 +1,7 @@
 # within MCP server: shop independent luxury boutiques
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-startupbuilders777-within-mcp-ff243afa/badge.svg)](https://www.tensorblock.co/mcp/servers/github-startupbuilders777-within-mcp-ff243afa)
+
 within is a marketplace of independent luxury boutiques. Its MCP server gives an assistant, an agent or your own code 26 read only tools for shopping them.
 
 Each answer is what a real shop has in stock right now: designer clothes, shoes, sneakers, bags, jewellery and watches, new and pre-owned. It comes with the sizes left, the price in the shop's own currency and the page to buy.
