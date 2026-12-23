@@ -4,11 +4,11 @@ At 9:32 a.m. in Toronto on November 20, 2026, Utopia had 80 Chrome Hearts ring l
 
 ## Check today’s selection
 
-Call `boutique_shelf` with the boutique’s domain and a search term. This example asks for twelve matches in Utopia’s current catalogue.
+Call `boutique_shelf` with the boutique’s name and a search term. This example asks for twelve matches in Utopia’s current catalogue.
 
 ```json
 {
-  "boutique_domain": "utopia-kicks.myshopify.com",
+  "boutique_domain": "utopia",
   "query": "Chrome Hearts",
   "limit": 12
 }
