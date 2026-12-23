@@ -1,0 +1,18 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "projectTitle": "within",
+  "description": "Live stock, sizes and prices of designer clothes at independent boutiques, over MCP and plain HTTPS. Free, read-only, no account and no key.",
+  "folders": [
+    "docs",
+    "skills",
+    "examples"
+  ],
+  "excludeFolders": [
+    "examples/yorkville-2026-11-20"
+  ],
+  "rules": [
+    "The MCP address is https://shopwithin.co/mcp (Streamable HTTP). It needs no key.",
+    "The plain API is at https://shopwithin.co/api/v1 and its OpenAPI file is https://shopwithin.co/openapi.json.",
+    "Every tool only reads. A shopper buys on shopwithin.co, through the boutique's own checkout."
+  ]
+}
