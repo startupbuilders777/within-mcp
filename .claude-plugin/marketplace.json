@@ -13,7 +13,7 @@
     {
       "name": "within",
       "source": "./plugins/within",
-      "description": "Live stock at independent luxury boutiques: find an item in your size, where to buy a designer, what it costs delivered, and boutiques in more than 140 cities. 26 read only tools and one skill on how to shop the boutiques well.",
+      "description": "Live stock at independent luxury boutiques: find an item in your size, where to buy a designer, what it costs delivered, and boutiques in more than 140 cities. 35 read only tools and one skill on how to shop the boutiques well.",
       "version": "0.3.1",
       "category": "shopping",
       "homepage": "https://shopwithin.co/agents",

@@ -1,6 +1,6 @@
 # The tools, in full
 
-Read from `https://shopwithin.co/mcp` on 2026-12-03: within · luxury boutiques 0.3.1, 26 tools and 6 starter prompts. Every tool only reads. This page is written by `npm run tools-doc`, so it says what the server says.
+Read from `https://shopwithin.co/mcp` on 2026-12-23: within · luxury boutiques 0.3.1, 35 tools and 6 starter prompts. Every tool only reads. This page is written by `npm run tools-doc`, so it says what the server says.
 
 ## Contents
 
@@ -9,9 +9,9 @@ Read from `https://shopwithin.co/mcp` on 2026-12-03: within · luxury boutiques 
 - [`piece_fit`](#piece_fit): How an item fits
 - [`find_notes`](#find_notes): Guides and answers from within
 - [`trending_now`](#trending_now): What is trending this week
-- [`similar_pieces`](#similar_pieces): Similar items at other boutiques
+- [`similar_pieces`](#similar_pieces): Find similar items
 - [`list_boutiques`](#list_boutiques): Boutiques that sell on within
-- [`boutique_shelf`](#boutique_shelf): One boutique's stock
+- [`boutique_shelf`](#boutique_shelf): What one boutique has in stock
 - [`visual_search`](#visual_search): Find it from a photo
 - [`convert_size`](#convert_size): Convert a size
 - [`estimate_duty`](#estimate_duty): Estimate import duty and tax
@@ -30,12 +30,21 @@ Read from `https://shopwithin.co/mcp` on 2026-12-03: within · luxury boutiques 
 - [`price_check`](#price_check): Price check: what it costs right now
 - [`brands_like`](#brands_like): Similar brands: designers like this one
 - [`compare_pieces`](#compare_pieces): Compare items side by side
+- [`price_history`](#price_history): Price history: one item
+- [`designer_sales`](#designer_sales): When a designer is marked down
+- [`discount_check`](#discount_check): Is this discount real
+- [`wait_or_buy`](#wait_or_buy): Wait for a sale or buy now
+- [`deals_finder`](#deals_finder): Deals by budget, size and cut
+- [`preowned_vs_new`](#preowned_vs_new): Pre-owned against new
+- [`money_rate`](#money_rate): Canadian dollars in your money today
+- [`designers_in_size`](#designers_in_size): Designers in your size
+- [`designer_in_size`](#designer_in_size): A designer in your size
 
 ## search_pieces
 
 **Search clothes, shoes and bags in stock**
 
-Search what is in stock right now at independent luxury boutiques: clothes, shoes, bags, jewellery, watches and home objects, new and pre-owned. Each result has the price in the boutique's currency, the sizes in stock, the shop that has it and the shopwithin.co page to buy it. Use this when someone wants to find or shop for an item, a designer's items, something in their size or under a price, or what is in stock in a city. A plain sentence works as the query (prices like 'under $400' and 'cheapest' are understood); designers, categories, sizes, women's or men's, boutiques, city and price narrow it. With no arguments it returns the front of the shop; lens browses new arrivals, most saved, or marked down. It reads only the boutiques on within, not mass market stores, and gives no style advice.
+Use this when someone wants to find or buy something to wear: an item, a designer, a size, a price limit or a city ('Jordan 4 in a US 10 under $500'). It gives items in stock now at independent boutiques, with the price, the sizes left, the shop and the page to buy. For sale prices use on_sale, for outfits use outfit_ideas. Not for mass market stores.
 
 | Input | Type | Needed | What it is |
 | --- | --- | --- | --- |
@@ -43,7 +52,7 @@ Search what is in stock right now at independent luxury boutiques: clothes, shoe
 | `brands` | list of string | no | Designer or house names to restrict to, exactly as they appear in results. |
 | `categories` | list of string | no | Product types to restrict to, e.g. 'Sneakers', 'Bags'; take values from a previous result's facets. |
 | `sizes` | list of string | no | Sizes that must be in stock, as labelled on the shelf: 'M', '42', 'US 9', 'IT 38'. |
-| `boutiques` | list of string | no | Boutique domains to restrict to, as shown on boutiques and pieces (e.g. 'wdlt117.myshopify.com'). |
+| `boutiques` | list of string | no | Boutiques to restrict to, by the name shown on boutiques and pieces (e.g. 'wdlt117'). |
 | `city` | string | no | The city the boutiques are in, e.g. 'Toronto': a place to shop, not the shopper's own location. If within has no boutiques there yet, the answer says so and names the cities that have them. |
 | `department` | `women`, `men` | no | Only women's or only men's. |
 | `price_min` | number | no | Lowest price to include, in the boutique's currency. |
@@ -57,7 +66,7 @@ Search what is in stock right now at independent luxury boutiques: clothes, shoe
 
 **One item in full**
 
-One item in full: its description, every size with live stock, photographs, the price and any markdown, whether it can be picked up in the shop or delivered, the boutique, the page to buy it, and a few similar items. Use this when someone asks about one item from a result, pastes a shopwithin.co link, or wants to know whether a size is in stock before buying. Name the item by url, or by boutique_domain and id from a result. The url is a shopwithin.co product page link; the tool reads within's own catalog, documented at https://shopwithin.co/agents.
+Use this when someone asks about one item already found, pastes a shopwithin.co link, or asks if their size is left. It gives the full description, every size in stock, photos, the price and any old price, pickup or delivery, and the page to buy. It can also give the price of the same item at other shops; 'about' marks a price turned into another currency. To find items, use search_pieces.
 
 | Input | Type | Needed | What it is |
 | --- | --- | --- | --- |
@@ -69,7 +78,7 @@ One item in full: its description, every size with live stock, photographs, the 
 
 **How an item fits**
 
-How one item fits: its own measurements (the boutique's, or the designer's chart for this style), the designer's body chart, fit notes and whether it runs small or large, the model's size and height, and a line for each size in stock. Use this when someone asks what size to take, whether an item runs big or small, or whether to size up or down. Name the item by url, or by boutique_domain and id from a result; give the size the person usually wears, in any system, so the answer points at the rows that matter. The url is a shopwithin.co product page link; the tool reads within's own catalog, documented at https://shopwithin.co/agents.
+Use this when someone asks how one item fits, which size to take, what it is made of or how warm it is. It gives the item's measurements, the designer's size chart, notes on running small or large, the model's size, and the fabric where the shop gives it. Add the size they usually wear. For sizes from one country to another, use convert_size.
 
 | Input | Type | Needed | What it is |
 | --- | --- | --- | --- |
@@ -82,7 +91,7 @@ How one item fits: its own measurements (the boutique's, or the designer's chart
 
 **Guides and answers from within**
 
-within's own guides for a question: journal notes (how a designer's sizes run, where to shop in a city, what to wear to an occasion, how to tell real from fake) and edits (items picked around one idea). Give the question in plain words; up to five come back, each with its title, one line and its shopwithin.co link. Use this when someone asks a how, which or is-it-worth-it question about designer fashion.
+Use this when someone asks a how, which or 'is it worth it' question about designer fashion: how a brand's sizes run, where to shop in a city, how to tell real from fake. It gives up to five guides, each with one line and a link. To find items to buy, use search_pieces.
 
 | Input | Type | Needed | What it is |
 | --- | --- | --- | --- |
@@ -93,7 +102,7 @@ within's own guides for a question: journal notes (how a designer's sizes run, w
 
 **What is trending this week**
 
-within's chart of the designer items trending at independent boutiques this week, updated daily: the ten leading items in order, each with its reason (Google searches, Pinterest searches, what boutiques worldwide are stocking, what people look at on within), its place last week and its weeks on the list, plus the designers of the week. Use this when someone asks what is trending in designer or luxury fashion right now, which designers, sneakers or bags are popular this week, or what is trending in one kind of item (sneakers, bags, jackets, boots, jewelry). dept narrows to women or men; kind to one kind of item. Each item has a url to buy it. It covers this week, not past years, and not mass market stores.
+Use this when someone asks what is trending or popular in designer fashion this week, in all or in one kind such as sneakers, bags, jackets, boots or jewelry. It gives up to ten items in order, why each is there, its place last week and the page to buy. It covers this week only. For what just came in, use new_arrivals.
 
 | Input | Type | Needed | What it is |
 | --- | --- | --- | --- |
@@ -103,9 +112,9 @@ within's chart of the designer items trending at independent boutiques this week
 
 ## similar_pieces
 
-**Similar items at other boutiques**
+**Find similar items**
 
-Items like one item: the same look, the same department, across every boutique, in stock now. Use this when someone likes an item but wants alternatives, a lower price, another size, or another shop. Name the item by url, or by boutique_domain and id. The url is a shopwithin.co product page link; the tool reads within's own catalog, documented at https://shopwithin.co/agents.
+Use this when someone likes one item but wants others like it: a lower price, another size or another shop. It gives items in stock with the same look. It needs the item's shopwithin.co link. If they have a photo and no link, use visual_search.
 
 | Input | Type | Needed | What it is |
 | --- | --- | --- | --- |
@@ -118,7 +127,7 @@ Items like one item: the same look, the same department, across every boutique, 
 
 **Boutiques that sell on within**
 
-The independent luxury boutiques whose stock within sells, with neighbourhood, city, how many items each has live, opening hours, and whether a shopper can pick up in the shop or have items delivered. Use this when someone asks which shops sell on within, or which of them are in a city. The returned domain identifies a boutique in the other tools.
+Use this when someone asks which boutiques sell on within, in all or in one city. It gives each shop's area, opening hours, how many items it has, and pickup or delivery. For any other shop in a city, use boutique_directory.
 
 | Input | Type | Needed | What it is |
 | --- | --- | --- | --- |
@@ -126,13 +135,13 @@ The independent luxury boutiques whose stock within sells, with neighbourhood, c
 
 ## boutique_shelf
 
-**One boutique's stock**
+**What one boutique has in stock**
 
-One boutique's stock right now, newest first, with sizes and prices; a query searches inside that shop only. Use this when someone names a boutique ('what does WDLT117 have', 'show me Utopia's sneakers') or wants to browse one shop. boutique_domain is the domain shown on any boutique or item.
+Use this when someone names one boutique that sells on within and wants to see what it has ('what sneakers does Utopia have'). It gives that shop's items, newest first, with sizes and prices. To search every shop at once, use search_pieces.
 
 | Input | Type | Needed | What it is |
 | --- | --- | --- | --- |
-| `boutique_domain` | string | yes | The boutique's domain, as shown on boutiques and pieces (e.g. 'utopia-kicks.myshopify.com'). |
+| `boutique_domain` | string | yes | The boutique, by the name shown on boutiques and pieces (e.g. 'utopia'). |
 | `query` | string | no | Search inside this boutique only. |
 | `limit` | integer | no | Default 12. |
 | `offset` | integer | no |  |
@@ -141,7 +150,7 @@ One boutique's stock right now, newest first, with sizes and prices; a query sea
 
 **Find it from a photo**
 
-Items in the boutiques' stock that look like a photo: a screenshot, a street style shot, a product photo, or a TikTok or Pinterest link. It answers in two groups: items close enough to be the same or nearly the same, and items with a similar look. Use this when someone shares a picture of something they want to find, asks where to buy what is in a photo, or wants 'something like this'. Pass image_url for a direct image, image_base64 with media_type for an uploaded file, or post_url for a TikTok or Pinterest link. Photos are matched in memory and never stored. Instagram links cannot be read; a screenshot works instead.
+Use this when someone shares a photo, a screenshot, or a TikTok or Pinterest link and wants to find that item or something like it. It gives close matches first, then items with a similar look, all in stock. Instagram links can not be read; ask for a screenshot. Photos are not kept.
 
 | Input | Type | Needed | What it is |
 | --- | --- | --- | --- |
@@ -155,12 +164,12 @@ Items in the boutiques' stock that look like a photo: a screenshot, a street sty
 
 **Convert a size**
 
-Turn a size in one system into every other system: rings, shoes, clothing, suits, belts and hats, or one designer's own chart (pass designer as its slug, e.g. 'nike'). Answers only from the size tables on shopwithin.co/sizes, where every row comes from a named source with the day it was read, and returns the page that shows the answer. Use this when someone asks what their size is in another country's system (EU to US shoe size, a ring size chart), which size to take in a designer, or how a designer's sizes run. Call it without from and size to list the systems and tables a kind or a designer has.
+Use this when someone asks what their size is in another country (EU 42 in US shoes, a UK N ring) or in one designer's own chart. It gives the size in every system, with the source and the day it was read. A number with no country can be two sizes in one brand; then it gives both. For how one item fits, use piece_fit.
 
 | Input | Type | Needed | What it is |
 | --- | --- | --- | --- |
 | `kind` | `rings`, `shoes`, `clothing`, `suits`, `belts`, `hats` | no | What is being sized: rings, shoes, clothing, suits, belts or hats. |
-| `designer` | string | no | A designer's slug, as in shopwithin.co/designers/<slug>, to read that designer's own charts instead of a kind. |
+| `designer` | string | no | A designer's name, e.g. 'Canada Goose', to read that designer's own charts instead of a kind. |
 | `from` | string | no | The system the size is written in, as a key this tool lists, e.g. 'us', 'uk', 'eu'. |
 | `size` | string | no | The size as printed, e.g. '7', 'N 1/2', '42', 'M'. |
 | `to` | string | no | Optional: one system key to lead the answer with. |
@@ -171,7 +180,7 @@ Turn a size in one system into every other system: rings, shoes, clothing, suits
 
 **Estimate import duty and tax**
 
-Work out what clothing, shoes, a bag, jewellery, a watch or an accessory costs at the door when it is shipped to the US, Canada, the UK or Australia: the duty, any extra tariff on the country it was made in, the tax, the government and carrier fees, and the total. Every line names its official source and the day it was read, and the answer links the page on shopwithin.co/duty-calculator that shows it. Use this when someone asks about customs, duty, tariffs or import tax on an order from another country, or wants an import duty calculator. It is an estimate; the carrier's bill is the final word.
+Use this when someone asks about customs, duty, tariffs or import tax on clothes, shoes, bags, jewellery or a watch from any shop, sent to the US, Canada, the UK or Australia. It gives each charge with its official source, and a total. It is an estimate; the carrier's bill is the final word. For an item on within, use delivered_price.
 
 | Input | Type | Needed | What it is |
 | --- | --- | --- | --- |
@@ -192,14 +201,14 @@ Work out what clothing, shoes, a bag, jewellery, a watch or an accessory costs a
 
 **Just in: new arrivals**
 
-The newest clothes, shoes, bags and jewellery to arrive at independent luxury boutiques, newest first, each with its price, the sizes in stock, the shop that has it and the shopwithin.co page to buy it. Use this when someone asks what is new, what just came in or just dropped, or wants the new arrivals from a designer, in a category, for women or men, at one boutique or in one city. It reads live stock, so an item that sold out is not in the answer.
+Use this when someone asks what is new or just came in, in all or from one designer, kind, boutique or city. It gives the newest items in stock first, with the price, the sizes left and the page to buy. For what is popular, use trending_now.
 
 | Input | Type | Needed | What it is |
 | --- | --- | --- | --- |
 | `designers` | list of string | no | Designer or brand names, as they appear in results: 'Rick Owens', 'Chrome Hearts'. |
 | `categories` | list of string | no | Kinds of item, e.g. 'Sneakers', 'Jackets', 'Bags'; take values from a search result's facets. |
 | `department` | `women`, `men` | no | Only women's or only men's. |
-| `boutiques` | list of string | no | Boutique domains to read, as shown on boutiques and items (e.g. 'wdlt117.myshopify.com'). |
+| `boutiques` | list of string | no | Boutiques to read, by the name shown on boutiques and items (e.g. 'wdlt117'). |
 | `city` | string | no | The city the boutiques are in, e.g. 'Toronto': a place to shop, not the shopper's own location. |
 | `price_max` | number | no | Highest price to include, in the boutique's currency. |
 | `limit` | integer | no | Items per page, default 12. |
@@ -209,7 +218,7 @@ The newest clothes, shoes, bags and jewellery to arrive at independent luxury bo
 
 **On sale now**
 
-Designer clothes, shoes and bags marked down right now at independent luxury boutiques, each with its old price, the price now, how much is off, the sizes in stock, the shop and the shopwithin.co page to buy it. Use this when someone asks for a designer sale, designer deals or a designer outlet, designer clothes on sale, a price drop, one brand on sale ("Canada Goose sale", "Rick Owens sale"), a kind of item on sale, or Black Friday and Cyber Monday prices. It narrows by designer, kind, women's or men's, size, boutique, city and a price cap, and gives within's sale page or Black Friday page for the designer when there is one. It only knows what the boutiques on within have marked down today.
+Use this when someone asks for a sale, a deal, an outlet or a price drop on designer clothes, shoes or bags ('Canada Goose sale'). It gives items marked down today with the old price, the price now, how much is off, the sizes left and the page to buy. For a budget and a smallest discount, use deals_finder.
 
 | Input | Type | Needed | What it is |
 | --- | --- | --- | --- |
@@ -217,7 +226,7 @@ Designer clothes, shoes and bags marked down right now at independent luxury bou
 | `categories` | list of string | no | Kinds of item in plain words: 'jackets', 'hats', 'shorts', 'sneakers', 'bags', 'shoes'. |
 | `department` | `women`, `men` | no | Women's or men's. Items made for anyone stay in. |
 | `sizes` | list of string | no | Sizes that must be in stock, as the shops label them: 'M', '42', 'US 9', 'IT 38'. |
-| `boutiques` | list of string | no | Boutique domains to read, as shown on boutiques and items (e.g. 'wdlt117.myshopify.com'). |
+| `boutiques` | list of string | no | Boutiques to read, by the name shown on boutiques and items (e.g. 'wdlt117'). |
 | `city` | string | no | The city the boutiques are in, e.g. 'Toronto': a place to shop, not the shopper's own location. |
 | `price_max` | number | no | Highest price now, in the boutique's currency. |
 | `order` | `biggest_drop`, `lowest_price`, `newest` | no | biggest_drop (the default): the biggest markdown first. lowest_price: the cheapest first. newest: among the marked-down items, the ones that arrived at the boutiques last come first. |
@@ -228,7 +237,7 @@ Designer clothes, shoes and bags marked down right now at independent luxury bou
 
 **Gift ideas**
 
-Gift ideas in stock at independent luxury boutiques: designer gifts for her, for him or for anyone, under a budget, each with its price, the shop and the shopwithin.co page to buy it, plus within's gift guides that fit. The gifts come from those guides, where every item is listed in one size: jewelry, wallets, bags, hats, scarves, sunglasses, watches and candles. Use this when someone asks for gift ideas or Christmas gift ideas, gifts for her or for him, a gift for a boyfriend, girlfriend, mom or dad, luxury gifts, designer gifts or gifts under 100. When the guides hold too little for the ask it returns plain stock under the budget and says so. It only knows the boutiques on within.
+Use this when someone asks for a gift: for her, for him, for anyone, or under a budget. It gives gifts in stock that come in one size, such as jewelry, wallets, hats, scarves and candles, with the price, the shop and the page to buy. To look for one exact item, use search_pieces.
 
 | Input | Type | Needed | What it is |
 | --- | --- | --- | --- |
@@ -241,7 +250,7 @@ Gift ideas in stock at independent luxury boutiques: designer gifts for her, for
 
 **Outfit ideas**
 
-Outfit ideas within has already put together, for a question or an occasion in plain words: its edits ("Christmas outfits", "What to Wear to the Ballet"), its outfit pages ("Guidi outfits", "Winter outfits for women") and its looks, each a whole outfit. Up to five come back, each with its name, one line on what it is, its shopwithin.co address and the items in it that are in stock at independent luxury boutiques, with price and link. Use this when someone asks for outfit ideas, what to wear to an event or in a season, how to style a kind of item or a designer, or for Christmas outfits, winter outfits, a date night outfit or streetwear outfits. It returns only what is on within and gives no advice of its own.
+Use this when someone asks what to wear to an event, in a season or in a style ('winter wedding guest', 'streetwear'). It gives up to five outfits within has put together, with the items in stock and their links. To build an outfit around one item they have found, use wear_with.
 
 | Input | Type | Needed | What it is |
 | --- | --- | --- | --- |
@@ -252,7 +261,7 @@ Outfit ideas within has already put together, for a question or an occasion in p
 
 **What to wear with it**
 
-The clothes, shoes, bags and accessories in stock at independent luxury boutiques that go with one item: the same ones its shopwithin.co page shows in its "Wear with" row. Each comes with the part of the outfit it is (the coat, the jeans, the bag), its price, the sizes in stock, the shop that has it and the page to buy it. Use this when someone asks what to wear with an item, how to style it, what goes with it, or wants outfit ideas built around something they found or bought here. Name the item by url, or by boutique_domain and id from another result. The url is a shopwithin.co product page link; the tool reads within's own catalog, documented at https://shopwithin.co/agents.
+Use this when someone has found one item and asks what goes with it or how to style it. It gives the coat, jeans, shoes or bag that within puts with it, each in stock with the price, the sizes and the page to buy. It needs the item's shopwithin.co link. For an event or a season, use outfit_ideas.
 
 | Input | Type | Needed | What it is |
 | --- | --- | --- | --- |
@@ -266,7 +275,7 @@ The clothes, shoes, bags and accessories in stock at independent luxury boutique
 
 **Find boutiques in a city**
 
-Independent boutiques and clothing stores in a city, from within's directory of about 8,700 shops in more than 140 cities. Each shop comes with the kind of shop it is, its street and neighbourhood, a few designers it stocks, its page on shopwithin.co, and whether it sells on within. Use this when someone asks for clothing stores or boutiques in a city or neighbourhood, for luxury boutiques, for vintage, consignment or sneaker stores, for the stores that stock a designer (stockists) in a city or country, or for a shop by a word in its name. The list is A to Z, not ranked, with no ratings or reviews. Most shops in it do not sell on within. With no city it lists the cities covered.
+Use this when someone asks for clothing stores or boutiques in a city or area: luxury, vintage, consignment or sneaker shops, or shops that carry a designer. It gives each shop's kind, street, some of its designers and a link. The list is A to Z, with no ratings, and most of these shops do not sell on within. For one shop by name, use boutique_details.
 
 | Input | Type | Needed | What it is |
 | --- | --- | --- | --- |
@@ -283,7 +292,7 @@ Independent boutiques and clothing stores in a city, from within's directory of 
 
 **One boutique: address, hours, designers**
 
-One boutique from within's directory of independent shops in more than 140 cities: what kind of shop it is, its address and neighbourhood, its opening hours with the day they were read, its website and Instagram, the designers its own site lists, and its page on shopwithin.co. For a boutique that sells on within it adds how many items are live and the boutique's domain. Use this when someone asks about a shop by name: where it is, when it is open, what brands it carries, its store locations, or whether it sells online. If two shops share the name it lists them and asks for the city. It holds hours for some shops only, and no phone numbers, ratings or reviews. A url is the shop's own page on shopwithin.co; the tool reads within's own directory, documented at https://shopwithin.co/agents.
+Use this when someone asks about one shop by name: where it is, when it is open, or which brands it carries. It gives the address, the hours with the day they were read, the designers and its page on shopwithin.co. Some shops have no hours here, and there are no phone numbers or reviews. For what a shop has in stock, use boutique_shelf.
 
 | Input | Type | Needed | What it is |
 | --- | --- | --- | --- |
@@ -295,26 +304,28 @@ One boutique from within's directory of independent shops in more than 140 citie
 
 **Delivery, pickup and returns at a boutique**
 
-Delivery, pickup and returns at the independent boutiques that sell on within. For one boutique: what delivery to a country costs and how long it takes, the price an item ships free from, the countries it ships to, pickup in the shop, and its return policy (final sale, how many days, refund, exchange or store credit), read from the boutique's own pages. With no boutique: one line per boutique for the country. Use this when someone asks about a boutique's return policy or free returns, whether it ships to the USA, Canada or another country, what delivery costs, same day delivery, or pick up in store. Prices are in Canadian dollars, before duty and tax. It covers the boutiques on within only.
+Use this when someone asks if a boutique on within ships to their country, what delivery costs, how long it takes, if they can pick up in the shop, or what the return rules are. The answers come from each boutique's own pages. Prices are before duty and tax. For one item's full cost at the door, use delivered_price.
 
 | Input | Type | Needed | What it is |
 | --- | --- | --- | --- |
-| `boutique` | string | no | The boutique's domain or name, e.g. 'utopia-kicks.myshopify.com' or 'Due West'. Leave out for every boutique. |
+| `boutique` | string | no | The boutique, by its name on within, e.g. 'utopia' or 'Due West'. Leave out for every boutique. |
 | `country` | string | no | Where it is delivered: a country name or two letter code, e.g. 'Canada', 'US', 'Sweden'. Leave out for Canada and the United States. |
 
 ## delivered_price
 
 **What an item costs delivered**
 
-What one item on within costs delivered to a country: the item's price, the boutique's own delivery price, and an estimate of the duty, tariffs, tax and fees, added up to the landed cost at the door. The duty estimate covers the United States, the United Kingdom and Australia; Canada adds sales tax by province; for other countries it gives the item and delivery only and says what is missing. Use this when someone asks what an item really costs shipped to them, for the total with shipping and customs, or for an import duty, customs duty or landed cost calculator on one item. Name the item by its shopwithin.co link, or by boutique_domain and id. The url is a shopwithin.co product page link; the tool reads within's own catalog, documented at https://shopwithin.co/agents. It is an estimate; the carrier's bill is the final word.
+Use this when someone asks what one item on within will cost in all, sent to their country: the price, delivery, duty, tax and fees. When it gives a low and a high figure, say both, never one number between them. When it says duty is missing, say so. It is an estimate; the carrier's bill is the final word. It needs the item's shopwithin.co link. For an item from another shop, use estimate_duty.
 
 | Input | Type | Needed | What it is |
 | --- | --- | --- | --- |
 | `url` | string | no | The item's shopwithin.co link, e.g. https://shopwithin.co/product/<boutique>/<words>/<id>. |
 | `boutique_domain` | string | no | The item's boutique_domain from a result, with id. |
 | `id` | string | no | The item's id from a result, with boutique_domain. |
+| `address_type` | `street`, `po_box` | no | For Utopia, give the address type to check delivery. Ontario street delivery also depends on the order value. |
+| `variant_id` | string | no | The exact option ID from variant_choices or the item link’s variant parameter. |
 | `country` | string | yes | Where it is delivered: a country name or two letter code, e.g. 'US', 'Canada', 'United Kingdom'. |
-| `region` | string | no | The province or state: a Canadian province by name or code ('ON', 'Quebec'), a US state by its two letter code ('NY'). Canada needs it for sales tax; some delivery prices differ by province or state. |
+| `region` | string | no | The province or state: a Canadian province by name or code ('ON', 'Quebec'), a US state by its two letter code ('NY'). Canada needs it for sales tax; some delivery prices differ by province or state. For the UK, give England, Scotland, Wales or Northern Ireland when known. |
 | `made_in` | string | no | Where the item was made, as a country name or two letter code (e.g. 'IT'), when the answer says it is missing. It is on the item's label or in its description. |
 | `kind` | string | no | What the item is, for the duty rate, when the answer says it is missing. One of: coat-wool, coat-cotton, coat-polyester, puffer-down, jacket-wool, jacket-cotton, jacket-polyester, jacket-leather, blazer-wool, blazer-cotton, blazer-polyester, trousers-wool, trousers-cotton, trousers-polyester, dress-wool, dress-cotton, dress-silk, dress-polyester, skirt-wool, skirt-cotton, skirt-polyester, shirt-cotton, shirt-silk, shirt-polyester, tshirt-cotton, tshirt-polyester, sweater-cashmere, sweater-wool, sweater-cotton, sweater-polyester, shoes-leather, sneakers-leather, boots-leather, sneakers-textile, bag-leather, bag-textile, wallet-leather, jewellery-gold, jewellery-silver, jewellery-costume, watch-automatic, watch-gold, belt-leather, scarf-silk, scarf-wool, tie-silk, sunglasses. |
 
@@ -322,7 +333,7 @@ What one item on within costs delivered to a country: the item's price, the bout
 
 **Pick up in a shop**
 
-Clothes, shoes, bags and jewellery a shopper can buy on shopwithin.co and pick up in the shop: in stock now at independent boutiques that offer pickup, each with its price, the sizes in stock, the shop and its street, and the shop's hours where they are held. Where the hours are held it says whether the shop is open today. Use this when someone asks for pick up in store, buy online and pick up in store, same day pickup, or what they can collect today in a city, with a search, designer, category, size or price cap. It covers only the boutiques on within that offer pickup.
+Use this when someone wants to buy online and collect in a shop, or asks what they can pick up in a city. It gives items in stock at boutiques that offer pickup, with the price, the sizes, the shop's street and its hours when known. The shop confirms when the order is ready. To find shops to visit, use boutique_directory.
 
 | Input | Type | Needed | What it is |
 | --- | --- | --- | --- |
@@ -340,7 +351,7 @@ Clothes, shoes, bags and jewellery a shopper can buy on shopwithin.co and pick u
 
 **Designer guide: facts, stock and stockists**
 
-One designer or brand in one answer: who founded it, when, where it is from, who owns it and where it is made, each fact with its source; how many items independent luxury boutiques have in stock right now, which kinds, the price range, and how many are used, second hand or pre-owned; the boutiques that stock it and, with a city, the shops there that list it; the designer's own stores where known; how its sizes run; common questions; and its shopwithin.co pages. Use this when someone asks about a brand by name: who owns Chrome Hearts, where is Canada Goose made, does Supreme run big, Aime Leon Dore sizing, Lemaire locations. It only knows what shopwithin.co holds.
+Use this when someone asks about a brand by name: who owns it, where it is made, how its sizes run, or which shops carry it. It gives facts with their sources, how many items are in stock, the price range and links. For prices use price_check; for where to buy, use where_to_buy.
 
 | Input | Type | Needed | What it is |
 | --- | --- | --- | --- |
@@ -351,7 +362,7 @@ One designer or brand in one answer: who founded it, when, where it is from, who
 
 **Where to buy it**
 
-Where to buy a designer, a named item or a style code. First the items in stock right now at independent luxury boutiques, each with the shop, the price, the sizes and the shopwithin.co page to buy it. Then, with a city, the boutiques there that list the designer on their own sites, with their streets. Then the designer's own stores where shopwithin.co holds a sourced answer. Use this when someone asks where to buy something, types a designer with 'store', or asks for stockists, authorized retailers or locations in a city: where to buy Chrome Hearts, Chrome Hearts store, Rick Owens in New York, Guidi stockists, Nike Mind slides. If nobody has it, the answer says so.
+Use this when someone asks where to buy a designer, an item or a style code ('where can I buy Chrome Hearts', 'Rick Owens in New York'). It gives items in stock with the shop, the price and the page to buy, the shops in their city that carry the designer, and the designer's own stores when known. If nobody has it, it says so. For what it costs, use price_check.
 
 | Input | Type | Needed | What it is |
 | --- | --- | --- | --- |
@@ -365,22 +376,25 @@ Where to buy a designer, a named item or a style code. First the items in stock 
 
 **Price check: what it costs right now**
 
-What a designer's item costs right now at independent luxury boutiques: how many are in stock, the lowest, middle and highest price, the used, second hand or pre-owned ones against the rest, the cheapest few with the shop and the shopwithin.co page for each, and shopwithin.co's own price page for the designer. Prices stay in each boutique's own currency and are never converted. Use this when someone asks how much something is, wants a price check or to compare prices, names a budget, or sets two designers against each other: how much is a Goyard tote, Chrome Hearts hoodie price, Louis Vuitton shoes under 1000, Moncler vs Canada Goose. It only knows today's stock at the boutiques on shopwithin.co.
+Use this when someone asks how much something is, names a budget, or compares two designers ('how much is a Goyard tote', 'Moncler vs Canada Goose'). It gives how many are in stock, the lowest, middle and highest price, used against new, and the cheapest ones with links. Prices stay in each shop's money; 'about' marks a price turned into another. For one item's past prices, use price_history.
 
 | Input | Type | Needed | What it is |
 | --- | --- | --- | --- |
-| `query` | string | yes | The designer and the item, in plain words: 'Chrome Hearts hoodie', 'Goyard tote', 'Jordan shoes under 500'. A price limit in the sentence is understood. |
+| `query` | string | no | The designer and the item, in plain words: 'Chrome Hearts hoodie', 'Goyard tote', 'Jordan shoes under 500'. A price limit in the sentence is understood. Not needed when an item is named. |
 | `designer` | string | no | The designer or brand, when the query names only the item. |
 | `category` | string | no | The kind of item, e.g. 'hoodies', 'sneakers', 'bags', 'jewellery'. |
 | `condition` | `pre-owned`, `new` | no | 'pre-owned': only items the boutique marked used, second hand or pre-owned. 'new': only items it did not mark that way. |
 | `size` | string | no | A size that must be in stock, as a shop labels it: 'M', '42', 'US 9'. |
 | `price_max` | number | no | The most to pay, in the boutique's own currency. |
+| `url` | string | no | One item's shopwithin.co link, e.g. https://shopwithin.co/product/<boutique>/<words>/<id>, to hear what it costs at other shops. |
+| `boutique_domain` | string | no | One item's boutique_domain from a result (with id). |
+| `id` | string | no | One item's id from a result (with boutique_domain). |
 
 ## brands_like
 
 **Similar brands: designers like this one**
 
-Designers like a given one, counted from live stock at independent luxury boutiques: the brands that the same boutiques stock and whose items are the same kinds (sneakers, jackets, bags, jewellery), most alike first. Each comes with how many items are in stock, the boutiques and kinds it shares with the one asked about, and its shopwithin.co page. The list says what the same boutiques stock today; it is not a judgement of taste, price or look, and not a list of copies. Use this when someone asks for brands like Chrome Hearts, brands like Rick Owens, similar brands, or what else to look at if they like a designer. It only knows designers in stock at the boutiques on shopwithin.co.
+Use this when someone asks for brands like one they know ('brands like Rick Owens'). It gives designers the same boutiques carry in the same kinds of items, closest first, with how many items are in stock. It works only for a designer in stock on within. To find items that look like one item, use similar_pieces.
 
 | Input | Type | Needed | What it is |
 | --- | --- | --- | --- |
@@ -391,11 +405,115 @@ Designers like a given one, counted from live stock at independent luxury boutiq
 
 **Compare items side by side**
 
-Two to four items from independent luxury boutiques, side by side. For each: its name and designer, price and currency, condition, sizes in stock, the shop and its city, pickup and delivery, a line from its description, its shopwithin.co page, and any other boutique that has the same item, with its price. Then what differs: the price gap, which sizes each has, the condition and the shop. Use this when someone asks which of two items is cheaper or has their size, wants an 'X vs Y' on items they found (Samba vs Gazelle, Jordan 1 vs Dunk), or pastes two shopwithin.co links. Each item is named by its link, or by the boutique_domain and id from a search result. Prices are never converted.
+Use this when someone is choosing between two to four items, or asks which is cheaper or has their size. It gives each one's price, condition, sizes, shop, pickup and delivery, then what differs. It needs each item's shopwithin.co link. To compare two designers, use price_check.
 
 | Input | Type | Needed | What it is |
 | --- | --- | --- | --- |
 | `pieces` | list of object | yes | Two to four items, each as a url, or as boutique_domain and id. |
+
+## price_history
+
+**Price history: one item**
+
+Use this when someone asks if one item's price is good, or if it was ever cheaper. It gives each price its boutique has asked since within first saw it, with the days, and says if today's is the lowest. It needs the item's shopwithin.co link. To test an old price printed beside a sale price, use discount_check.
+
+| Input | Type | Needed | What it is |
+| --- | --- | --- | --- |
+| `url` | string | no | A shopwithin.co product page link, e.g. https://shopwithin.co/product/<boutique>/<words>/<id>. |
+| `boutique_domain` | string | no | The item's boutique_domain from a search result. |
+| `id` | string | no | The item's id from a search result. |
+
+## designer_sales
+
+**When a designer is marked down**
+
+Use this when someone asks when a designer goes on sale, or how much it gets marked down. It gives how many items are marked down today, the middle and the biggest cut, and the same by month since our record began. It can not say what a shop will do next. For items on sale now, use on_sale.
+
+| Input | Type | Needed | What it is |
+| --- | --- | --- | --- |
+| `designer` | string | yes | A designer or brand, e.g. 'Rick Owens'. |
+
+## discount_check
+
+**Is this discount real**
+
+Use this when someone asks if a discount on one item is real. It gives the old price the shop prints, whether we saw the item offered at that price and on which days, and the lowest price we saw. It needs the item's shopwithin.co link. For all its past prices, use price_history.
+
+| Input | Type | Needed | What it is |
+| --- | --- | --- | --- |
+| `url` | string | no | A shopwithin.co product page link. |
+| `boutique_domain` | string | no | The item's boutique_domain from a search result. |
+| `id` | string | no | The item's id from a search result. |
+
+## wait_or_buy
+
+**Wait for a sale or buy now**
+
+Use this when someone asks whether to buy a designer now or wait for a sale, in their size. It gives how many items are in that size today, how many are marked down, the lowest price, and past markdowns by month. It can not say what a shop will do next. For a designer's sale months alone, use designer_sales.
+
+| Input | Type | Needed | What it is |
+| --- | --- | --- | --- |
+| `designer` | string | yes | A designer or brand, e.g. 'Rick Owens'. |
+| `size` | string | no | The size, as the boutiques write it: 'M', '44', 'US 10'. |
+
+## deals_finder
+
+**Deals by budget, size and cut**
+
+Use this when someone gives a budget, a size or a smallest discount and wants the best deals ('40% off or more in a medium, under $200'). It gives marked-down items, the biggest cut first, with the old price, the price now, the sizes and the page to buy. Cuts over 70% are left out. For one brand's sale, use on_sale.
+
+| Input | Type | Needed | What it is |
+| --- | --- | --- | --- |
+| `budget` | number | no | The most to pay, in the boutique's money. |
+| `size` | string | no | A size as the boutiques write it: 'M', '42', 'US 10'. |
+| `min_cut` | integer | no | The smallest markdown wanted, in percent, e.g. 30. |
+| `designer` | string | no | A designer or brand, e.g. 'Rick Owens'. |
+| `words` | string | no | Kind of item in plain words, e.g. 'boots' or 'wool coat'. |
+| `limit` | integer | no | Items to return, default 12. |
+
+## preowned_vs_new
+
+**Pre-owned against new**
+
+Use this when someone asks how much they save by buying a designer pre-owned instead of new. It gives the middle price of each from today's stock, how many there are, and the middle saving. For one item's price, use price_check.
+
+| Input | Type | Needed | What it is |
+| --- | --- | --- | --- |
+| `designer` | string | yes | A designer or brand, e.g. 'Chrome Hearts'. |
+| `words` | string | no | Kind of item in plain words, e.g. 'hoodie'. |
+
+## money_rate
+
+**Canadian dollars in your money today**
+
+Use this when someone buying from a Canadian boutique asks what a price in Canadian dollars is in US dollars, pounds, euros or Australian dollars, or if today's rate is a good one. It gives the Bank of Canada's rate for the day and its middle over 30 business days. A card's own rate differs a little. Not for other currencies.
+
+| Input | Type | Needed | What it is |
+| --- | --- | --- | --- |
+| `currency` | `USD`, `GBP`, `EUR`, `AUD` | yes | The buyer's money: USD, GBP, EUR or AUD. |
+| `amount` | number | no | A price in Canadian dollars to put in that money, e.g. 1000. |
+
+## designers_in_size
+
+**Designers in your size**
+
+Use this when someone asks which brands have their size in stock, above all a size that is hard to find. It gives the designers with five or more items in that size today, most first, with links. For one designer in a size, use designer_in_size.
+
+| Input | Type | Needed | What it is |
+| --- | --- | --- | --- |
+| `size` | string | yes | A size as the boutiques write it: 'XS', 'M', '44', 'US 12'. |
+| `limit` | integer | no | Designers to return, default 20. |
+
+## designer_in_size
+
+**A designer in your size**
+
+Use this when someone asks if one designer has their size, or how fast that size runs out. It gives the items in stock in that size, and how many of the designer's items ran out in a size since our record began. For every brand in a size, use designers_in_size.
+
+| Input | Type | Needed | What it is |
+| --- | --- | --- | --- |
+| `designer` | string | yes | A designer or brand, e.g. 'Guidi'. |
+| `size` | string | yes | A size as the boutiques write it: 'M', '42', 'US 10'. |
 
 ## Starter prompts
 

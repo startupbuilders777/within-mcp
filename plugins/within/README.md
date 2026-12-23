@@ -2,7 +2,7 @@
 
 Shop independent luxury boutiques from an agent. The plugin carries two things:
 
-- the address of within's MCP server, `https://shopwithin.co/mcp` (remote, read only, free, no key), with its 26 tools;
+- the address of within's MCP server, `https://shopwithin.co/mcp` (remote, read only, free, no key), with its 35 tools;
 - one skill, `skills/shop-the-boutiques`, that shows an agent how to shop the boutiques well: what to ask the shopper first, which tool to call, and how to show the items.
 
 Every result carries the shopwithin.co page where the shopper buys, through the boutique's own checkout. Nothing is held or charged through the tools.

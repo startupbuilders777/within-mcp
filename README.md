@@ -1,6 +1,6 @@
 # within MCP server: shop independent luxury boutiques
 
-within is a marketplace of independent luxury boutiques. Its MCP server gives an assistant, an agent or your own code 26 read only tools for shopping them.
+within is a marketplace of independent luxury boutiques. Its MCP server gives an assistant, an agent or your own code 35 read only tools for shopping them.
 
 Each answer is what a real shop has in stock right now: designer clothes, shoes, sneakers, bags, jewellery and watches, new and pre-owned. It comes with the sizes left, the price in the shop's own currency and the page to buy.
 
@@ -8,7 +8,7 @@ Each answer is what a real shop has in stock right now: designer clothes, shoes,
 | --- | --- |
 | **Address** | `https://shopwithin.co/mcp` (remote, Streamable HTTP) |
 | **Cost** | Free. No account, no key, no login |
-| **What it does** | Reads only. 26 tools and 6 starter prompts. Nothing is bought, held or charged through the tools |
+| **What it does** | Reads only. 35 tools and 6 starter prompts. Nothing is bought, held or charged through the tools |
 | **Registry name** | `co.shopwithin/within` in the official MCP registry |
 | **Docs** | https://shopwithin.co/agents |
 | **Every tool in full** | [docs/TOOLS.md](docs/TOOLS.md) |
@@ -17,7 +17,7 @@ Each answer is what a real shop has in stock right now: designer clothes, shoes,
 
 - [Connect](#connect)
 - [What you can ask](#what-you-can-ask)
-- [The 26 tools](#the-26-tools)
+- [The 35 tools](#the-35-tools)
 - [What an answer looks like](#what-an-answer-looks-like)
 - [What is in it today](#what-is-in-it-today)
 - [How a shopper buys](#how-a-shopper-buys)
@@ -74,7 +74,7 @@ The bridge runs on your computer and passes each request to the hosted server. I
 }
 ```
 
-You get the same 26 tools either way. The bridge holds no data and needs no key.
+You get the same 35 tools either way. The bridge holds no data and needs no key.
 
 ### From your own code
 
@@ -120,8 +120,11 @@ Ask in plain words. These all return real answers today.
 | "Gift ideas for him under 200 dollars" | `gift_ideas` |
 | "What can I pick up in a shop in Toronto today?" | `pickup_today` |
 | "What do I wear with these boots?" | `wear_with` |
+| "Is this discount real?" with a link to the item | `discount_check` |
+| "Should I buy Rick Owens now or wait for a sale? I wear a 46" | `wait_or_buy` |
+| "Which brands have a US 14 shoe in stock?" | `designers_in_size` |
 
-## The 26 tools
+## The 35 tools
 
 Every tool only reads. The names say `pieces` where the answers say items; they are the same thing. Inputs and full descriptions are in [docs/TOOLS.md](docs/TOOLS.md).
 
@@ -156,6 +159,18 @@ Every tool only reads. The names say `pieces` where the answers say items; they 
 | `price_check` | What a designer's item costs right now: lowest, middle and highest price |
 | `brands_like` | Designers like a given one, counted from what the same boutiques stock |
 
+**Prices and sales**
+
+| Tool | What it returns |
+| --- | --- |
+| `price_history` | Every price a boutique has asked for one item since within first saw it, with the days |
+| `discount_check` | If the old price beside a sale price was ever really asked, and on which days |
+| `designer_sales` | How often a designer is marked down and by how much, today and month by month |
+| `wait_or_buy` | Buy a designer now or wait: what is in your size today, and past markdowns by month |
+| `deals_finder` | Marked down items inside a budget, a size and a smallest cut, the biggest cut first |
+| `preowned_vs_new` | What a designer costs pre-owned against new, from the stock of the day |
+| `money_rate` | The Bank of Canada's rate for the day, for a price in Canadian dollars |
+
 **Boutiques**
 
 | Tool | What it returns |
@@ -171,6 +186,8 @@ Every tool only reads. The names say `pieces` where the answers say items; they 
 | Tool | What it returns |
 | --- | --- |
 | `convert_size` | A ring, shoe, clothing, suit, belt or hat size in every other system, from named charts |
+| `designer_in_size` | If one designer has your size in stock, and how fast that size runs out |
+| `designers_in_size` | Which designers have your size in stock today, most items first |
 | `estimate_duty` | The duty, tax and fees on an order shipped to the US, Canada, the UK or Australia |
 
 **Ideas**
@@ -203,9 +220,9 @@ What to count on in every answer:
 
 ## What is in it today
 
-As of 10 November 2026:
+As of 23 December 2026:
 
-- Five boutiques in and around Toronto sell on within: Utopia, Due West, WDLT117, parlor23 and Outlined. Between them they have about 8,300 items in stock.
+- The boutiques that sell on within have about 27,000 items in stock. The count is on https://shopwithin.co/data/markdowns and changes every day.
 - The boutique directory lists about 8,700 independent shops in more than 140 cities. It is for finding a shop, with its address, its hours and the designers it lists. Most of these shops do not sell through within yet.
 - The size charts cover rings, shoes, clothing, suits, belts and hats, and many designers' own charts.
 - The duty estimate covers orders shipped to the US, Canada, the UK and Australia.
@@ -258,7 +275,7 @@ Each item carries `stock_checked_at`, the time within last read the boutique's o
 
 ### Which shops and cities does it cover?
 
-Items you can buy come from the boutiques that sell on within, which today are in and around Toronto. The directory of independent shops covers more than 140 cities.
+Items you can buy come from the boutiques that sell on within. The directory of independent shops is wider: more than 140 cities.
 
 ### What can I shop for?
 

@@ -37,6 +37,6 @@ Use the bridge in this repo. It needs Node 18 or newer. There are no environment
 
 ## Check it works
 
-Ask for the tool list. There should be 26 tools, the first of them `search_pieces`.
+Ask for the tool list. There should be 35 tools, the first of them `search_pieces`.
 
 Then call `list_boutiques` with no input. It answers with the boutiques that sell on within.
